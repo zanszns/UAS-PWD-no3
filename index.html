@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Hitung Gaji Karyawan</title>
+    <style>
+        /* Mengatur agar body memenuhi seluruh layar */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+        }
+
+        /* Container utama full screen */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header tabel */
+        .header-row {
+            display: flex;
+            background-color: #333;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Konten utama yang membagi dua sisi */
+        .content-row {
+            display: flex;
+            flex: 1; 
+        }
+
+        .column {
+            flex: 1;
+            padding: 40px;
+            border: 1px solid #ccc;
+        }
+
+        .input-side {
+            background-color: #ffffff;
+        }
+
+        .output-side {
+            background-color: #fafafa;
+            border-left: 2px solid #333;
+        }
+
+        /* Styling Form */
+        h2 { margin-top: 0; color: #222; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #27ae60; }
+
+        /* Styling Output */
+        .result-item {
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .label-res { color: #555; }
+        .value-res { font-weight: bold; color: #000; float: right; }
+
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header-row">
+        <div style="flex: 1; padding: 15px;">INPUTAN</div>
+        <div style="flex: 1; padding: 15px;">OUTPUT</div>
+    </div>
+
+    <div class="content-row">
+        <div class="column input-side">
+            <h2>Hitung Gaji Karyawan</h2>
+            
+            <div class="form-group">
+                <label>Gaji Pokok (Rp):</label>
+                <input type="number" id="gajiPokok" placeholder="">
+            </div>
+
+            <div class="form-group">
+                <label>Jumlah Jam Lembur:</label>
+                <input type="number" id="jamLembur" placeholder="">
+            </div>
+
+            <button onclick="hitungGaji()">Hitung Gaji</button>
+        </div>
+
+        <div class="column output-side" id="displayOutput">
+            <p style="color: #999; font-style: italic;">Silahkan masukkan data dan klik hitung untuk melihat hasil.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function hitungGaji() {
+        const gajiPokok = parseFloat(document.getElementById('gajiPokok').value) || 0;
+        const jamLembur = parseFloat(document.getElementById('jamLembur').value) || 0;
+
+        const totalLembur = jamLembur * 20000;
+        const gajiKotor = gajiPokok + totalLembur;
+
+        let pajakPersen = 0;
+        if (gajiKotor < 5000000) {
+            pajakPersen = 0.05;
+        } else if (gajiKotor <= 10000000) {
+            pajakPersen = 0.10;
+        } else {
+            pajakPersen = 0.15;
+        }
+        
+        const pajakRupiah = gajiKotor * pajakPersen;
+        const gajiBersih = gajiKotor - pajakRupiah;
+
+        const fmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 });
+
+        document.getElementById('displayOutput').innerHTML = `
+            <div class="result-item"><span class="label-res">Gaji Pokok:</span> <span class="value-res">${fmt.format(gajiPokok)}</span></div>
+            <div class="result-item"><span class="label-res">Total Gaji Lembur:</span> <span class="value-res">${fmt.format(totalLembur)}</span></div>
+            <div class="result-item"><span class="label-res">Gaji Kotor:</span> <span class="value-res">${fmt.format(gajiKotor)}</span></div>
+            <div class="result-item" style="color: #e74c3c;"><span class="label-res">Pajak (${pajakPersen * 100}%):</span> <span class="value-res">${fmt.format(pajakRupiah)}</span></div>
+            <div class="result-item" style="border-top: 2px solid #333; margin-top: 20px; padding-top: 20px;">
+                <span class="label-res">Gaji Bersih:</span> <span class="value-res" style="color: #2ecc71; font-size: 30px;">${fmt.format(gajiBersih)}</span>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
